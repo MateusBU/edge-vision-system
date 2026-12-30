@@ -1,35 +1,44 @@
-#include <libcamera/libcamera.h>
+// --------------------//
+//  INCLUDES
+// --------------------//
+
+#include "capture.hpp"
+
 #include <iostream>
+
+
+// --------------------//
+//  VARS
+// --------------------//
+
+
+// --------------------//
+//  FUNCTIONS
+// --------------------//
+
+// --------------------//
+//  GLOBAL FUNCTIONS
+// --------------------//
 
 int main()
 {
-    libcamera::CameraManager cameraManager;
+    CameraCapture camera;
 
-    int ret = cameraManager.start();
+    std::cout << "Initializing camera...\n";
 
-    if(ret)
+    if(!camera.initialize())
     {
-        std::cerr << "Failed to start CameraManager\n";
+        std::cerr << "Failed to initialize CameraManager\n";
         return 1;
     }
 
-    const auto cameras = cameraManager.cameras();
-
-    if(cameras.empty())
+    std::cout << "Starting frame acquisition...\n";
+    if(!camera.startCapture())
     {
-        std::cerr << "No cameras detected!\n";
-
-        cameraManager.stop();
+        std::cerr << "Frame acquisition failed\n";
         return 1;
     }
-
-    std::cout << "Detected cameras: " << cameras.size() << "\n";
-
-    for(const auto &camera : cameras)
-    {
-        std::cout << "Camera ID: " << camera->id() << "\n";
-    }
-
-    cameraManager.stop();
+    
+    std::cout << "Camera acquisition finished successfully\n";
     return 0;
 }

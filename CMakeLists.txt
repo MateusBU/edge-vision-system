@@ -14,11 +14,12 @@ pkg_check_modules(LIBCAMERA REQUIRED
     IMPORTED_TARGET libcamera
 )
 
-add_executable(camera_test
+add_executable(camera_capture
     src/camera/main.cpp
+    src/camera/capture.cpp
 )
 
-target_link_libraries(camera_test
+target_link_libraries(camera_capture
     PRIVATE
     PkgConfig::LIBCAMERA
 )
